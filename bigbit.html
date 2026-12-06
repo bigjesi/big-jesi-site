@@ -354,6 +354,20 @@
   <script>
     const SEASONS = [
  {
+  "id": "sp2026",
+  "tab": "SIM SP 2026",
+  "title": "Diário de turnê, São Paulo",
+  "desc": "Novembro e dezembro de 2026: uma semana em SP pela SIM São Paulo, com Ocupação Paraíba, Parahybridas, Picles e Fervo.",
+  "items": [
+   {
+    "date": "06/12/2026",
+    "label": "Diário de turnê: uma semana em São Paulo",
+    "url": "https://www.instagram.com/p/DgngFtPhqQ5/",
+    "local": true
+   }
+  ]
+ },
+ {
   "id": "sp",
   "tab": "Temporada SP",
   "title": "Temporada São Paulo",
@@ -461,6 +475,8 @@
     const BLOB = 'https://q1vb6sxd7rzzqi3f.public.blob.vercel-storage.com/bigbit/';
     const NO_VIDEO = new Set([]);
     const codeOf = url => url.split('/p/')[1].replace('/', '');
+    const LOCAL = '/media/bigbit/';
+    const baseOf = item => item.local ? LOCAL : BLOB;
     let current = null, index = 0;
 
     function renderSeason(id) {
@@ -478,7 +494,7 @@
             const num = season.id === 'sp' ? 'EP ' + (i + 1) : item.date.slice(0, 5);
             return `
             <button class="thumb" data-i="${i}" aria-label="${escapeHtml(item.label)}">
-              <img src="${BLOB}${code}.jpg" alt="" loading="lazy">
+              <img src="${baseOf(item)}${code}.jpg" alt="" loading="lazy">
               ${NO_VIDEO.has(code) ? '' : '<span class="play">▶</span>'}
               <span class="info"><b>${num}</b><span>${escapeHtml(item.label)}</span></span>
             </button>`;
@@ -495,9 +511,10 @@
       index = (i + items.length) % items.length;
       const item = items[index];
       const code = codeOf(item.url);
+      const base = baseOf(item);
       mMedia.innerHTML = NO_VIDEO.has(code)
-        ? `<img class="modal-media" src="${BLOB}${code}.jpg" alt="">`
-        : `<video class="modal-media" src="${BLOB}${code}.mp4" poster="${BLOB}${code}.jpg" controls autoplay playsinline></video>`;
+        ? `<img class="modal-media" src="${base}${code}.jpg" alt="">`
+        : `<video class="modal-media" src="${base}${code}.mp4" poster="${base}${code}.jpg" controls autoplay playsinline></video>`;
       document.getElementById('mTitle').textContent = item.label;
       document.getElementById('mDate').textContent = item.date;
       modal.classList.add('open');
@@ -532,7 +549,7 @@
       renderSeason(tab.dataset.id);
     });
 
-    renderSeason(location.hash.slice(1) || 'sp');
+    renderSeason(location.hash.slice(1) || SEASONS[0].id);
   </script>
 </body>
 </html>
