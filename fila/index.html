@@ -22,7 +22,7 @@ a{color:inherit}:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 :root{--p:max(18px,calc((100vw - 1180px)/2))}.pad{padding-inline:var(--p)}
 header{padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:14px}
 h1{font:400 clamp(38px,9vw,64px)/1 Shrikhand,serif;margin:0 0 16px;color:var(--hot);text-shadow:3px 3px 0 var(--deep)}
-.topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.topo h1{margin:0}.topo a{flex:none;margin:-6px 0;padding:0 4px;transition:transform .2s}.topo img,.sig img{display:block;height:88px;width:auto}@media(hover:hover){.topo a:hover{transform:rotate(-6deg)}}
+.topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.topo h1{margin:0}.troca{animation:troca .25s ease-out}@keyframes troca{from{opacity:0;transform:translateX(-10px)}}.topo a{flex:none;margin:-6px 0;padding:0 4px;transition:transform .2s}.topo img,.sig img{display:block;height:88px;width:auto}@media(hover:hover){.topo a:hover{transform:rotate(-6deg)}}
 .sig{margin-top:40px;padding-top:24px;border-top:1px solid #fff3;display:flex;gap:16px;align-items:center}.sig img{height:128px;flex:none}.sig p{margin:0 0 6px;color:var(--mut)}.sig a{font-weight:700;display:inline-flex;align-items:center;min-height:44px;margin-right:18px;text-underline-offset:4px}
 #busca{width:100%;max-width:520px;min-height:48px;border:0;border-radius:8px;background:var(--deep);padding:0 16px;font-size:16px}#busca::placeholder{color:var(--mut);opacity:1}
 section{margin-top:26px}
@@ -78,7 +78,7 @@ dialog[open]{animation:sobe .22s ease-out}@keyframes sobe{from{transform:transla
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-radius:8px;padding:12px 16px;z-index:9;width:max-content;max-width:92vw}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header class="pad"><div class="topo"><h1>Locadora</h1><a href="https://bigjesi.com.br/" target="_blank" rel="noopener" aria-label="Site do Big Jesi"><img src="/fila/logo.png" alt="" width="272" height="270"></a></div><input id="busca" type="search" aria-label="Buscar"></header>
+<header class="pad"><div class="topo"><h1>Assistir</h1><a href="https://bigjesi.com.br/" target="_blank" rel="noopener" aria-label="Site do Big Jesi"><img src="/fila/logo.png" alt="" width="272" height="270"></a></div><input id="busca" type="search" aria-label="Buscar"></header>
 <main id="m"></main>
 <div class="pad pe"><p id="info"></p><button id="lista">Mandar a lista no WhatsApp</button><button id="levar">Levar minhas marcações pra outro aparelho</button></div>
 <footer class="pad"><div class="sig"><img src="/fila/logo.png" alt="Big Jesi" loading="lazy"><div><p>Produtor musical, João Pessoa</p><a href="https://bigjesi.com.br/" target="_blank" rel="noopener">Conhecer o site</a><a href="https://www.instagram.com/bigjesi/" target="_blank" rel="noopener">Instagram</a></div></div></footer>
@@ -114,7 +114,9 @@ const PR={v:[['Dá pra ver agora',o=>o.s==='agora'],['Você também pode gostar'
 a:[['Discos',o=>o.g==='Discos'],['Músicas',o=>o.g==='Músicas'],['Artistas',o=>o.g==='Artistas'],['Breaks e samples',o=>o.g==='Breaks']],
 p:[...new Set(D.filter(o=>o.k==='p').map(o=>o.g))].map(g=>[g,o=>o.g===g])};
 const FEZ={v:'Já vi',a:'Já ouvi',p:'Já testei'};
+const NOME={v:'Assistir',a:'Ouvir',p:'Produzir'};
 function pinta(){
+ const h1=document.querySelector('h1');if(h1.textContent!==NOME[k]){h1.textContent=NOME[k];h1.classList.remove('troca');void h1.offsetWidth;h1.classList.add('troca')}
  document.body.className=k;document.querySelector('meta[name=theme-color]').content={a:'#6b2417',p:'#3a2150',v:'#0d3a2f'}[k];
  document.querySelectorAll('nav [data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
  $('#busca').placeholder={a:'Buscar disco, artista ou estilo',v:'Buscar filme, anime ou série',p:'Buscar técnica, equipamento ou perfil'}[k];
