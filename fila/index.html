@@ -22,8 +22,8 @@ a{color:inherit}:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
 :root{--p:max(18px,calc((100vw - 1180px)/2))}.pad{padding-inline:var(--p)}
 header{padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:14px}
 h1{font:400 clamp(38px,9vw,64px)/1 Shrikhand,serif;margin:0 0 16px;color:var(--hot);text-shadow:3px 3px 0 var(--deep)}
-.topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.topo h1{margin:0}.topo a{flex:none;margin:-6px 0;padding:0 4px;transition:transform .2s}.topo img,.sig img{display:block;height:74px;width:auto}@media(hover:hover){.topo a:hover{transform:rotate(-6deg)}}
-.sig{margin-top:40px;padding-top:24px;border-top:1px solid #fff3;display:flex;gap:16px;align-items:center}.sig img{height:96px;flex:none}.sig b{display:block;font:400 26px/1.1 Shrikhand,serif;color:var(--hot)}.sig p{margin:2px 0 6px;color:var(--mut)}.sig a{font-weight:700;display:inline-flex;align-items:center;min-height:44px;margin-right:18px;text-underline-offset:4px}
+.topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.topo h1{margin:0}.topo a{flex:none;margin:-6px 0;padding:0 4px;transition:transform .2s}.topo img,.sig img{display:block;height:88px;width:auto}@media(hover:hover){.topo a:hover{transform:rotate(-6deg)}}
+.sig{margin-top:40px;padding-top:24px;border-top:1px solid #fff3;display:flex;gap:16px;align-items:center}.sig img{height:128px;flex:none}.sig p{margin:0 0 6px;color:var(--mut)}.sig a{font-weight:700;display:inline-flex;align-items:center;min-height:44px;margin-right:18px;text-underline-offset:4px}
 #busca{width:100%;max-width:520px;min-height:48px;border:0;border-radius:8px;background:var(--deep);padding:0 16px;font-size:16px}#busca::placeholder{color:var(--mut);opacity:1}
 section{margin-top:26px}
 .cab{display:flex;align-items:center;gap:8px;margin-bottom:12px}
@@ -78,10 +78,10 @@ dialog[open]{animation:sobe .22s ease-out}@keyframes sobe{from{transform:transla
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-radius:8px;padding:12px 16px;z-index:9;width:max-content;max-width:92vw}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header class="pad"><div class="topo"><h1>Locadora</h1><a href="https://bigjesi.com.br/" target="_blank" rel="noopener" aria-label="Site do Big Jesi"><img src="/fila/mao.png" alt="" width="152" height="240"></a></div><input id="busca" type="search" aria-label="Buscar"></header>
+<header class="pad"><div class="topo"><h1>Locadora</h1><a href="https://bigjesi.com.br/" target="_blank" rel="noopener" aria-label="Site do Big Jesi"><img src="/fila/logo.png" alt="" width="272" height="270"></a></div><input id="busca" type="search" aria-label="Buscar"></header>
 <main id="m"></main>
 <div class="pad pe"><p id="info"></p><button id="lista">Mandar a lista no WhatsApp</button><button id="levar">Levar minhas marcações pra outro aparelho</button></div>
-<footer class="pad"><div class="sig"><img src="/fila/mao.png" alt="" loading="lazy"><div><b>Big Jesi</b><p>Produtor musical, João Pessoa</p><a href="https://bigjesi.com.br/" target="_blank" rel="noopener">Conhecer o site</a><a href="https://www.instagram.com/bigjesi/" target="_blank" rel="noopener">Instagram</a></div></div></footer>
+<footer class="pad"><div class="sig"><img src="/fila/logo.png" alt="Big Jesi" loading="lazy"><div><p>Produtor musical, João Pessoa</p><a href="https://bigjesi.com.br/" target="_blank" rel="noopener">Conhecer o site</a><a href="https://www.instagram.com/bigjesi/" target="_blank" rel="noopener">Instagram</a></div></div></footer>
 <nav aria-label="Seções">
 <button data-k="v"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/><path d="M10 12h4"/></svg>Assistir</button>
 <button data-k="a"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 5.5a6.5 6.5 0 0 1 6.5 6.5"/></svg>Ouvir</button>
