@@ -43,6 +43,10 @@ section{margin-top:26px}
 .disco img{width:100%;height:100%;object-fit:cover;display:block}.disco.nt{background:var(--c);color:var(--t);padding:12px}
 .nm{display:block;font-weight:700;font-size:15px;line-height:1.2;margin-top:9px;height:2.4em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.ar{display:block;font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:10px}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:22px 16px}.grade .item{width:100%!important}
+.cx{position:relative;flex:none;scroll-snap-align:start}
+.smp{position:absolute;right:0;top:0;width:48px;height:48px;padding:5px;display:grid}.smp span{display:grid;place-items:center;border-radius:50%;background:#1d1a14e0;color:#fff6dc;box-shadow:0 1px 5px #0007}
+.smp svg,.bts svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}.smp[aria-pressed=true] span{background:var(--hot);color:var(--ink)}
+.bts #samp{gap:8px}.bts #samp[aria-pressed=true]{background:var(--hot);color:var(--ink)}
 #vazio{padding-top:30px;color:var(--mut);font-size:17px}
 .pe{margin-top:44px;color:var(--mut);display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}.pe p{margin:0;flex:1 1 100%;max-width:60ch}
 .pe button,.pe a{background:var(--deep);color:var(--txt);border-radius:8px;min-height:46px;padding:0 16px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
@@ -79,10 +83,12 @@ const D=[{"id":"v-meu-nome-e-chihiro","k":"v","t":"Meu Nome é Chihiro","a":"202
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem('loc-'+k);localStorage.setItem('loc-'+k,v)}catch(e){return null}};
 const by=Object.fromEntries(D.map(o=>[o.id,o]));
-let feito=new Set((ls('feito')||'').split(',').filter(i=>by[i])),k=ls('k')==='a'?'a':'v',aberto=null,empilhou=false,grade=null;
+let feito=new Set((ls('feito')||'').split(',').filter(i=>by[i])),samp=new Set((ls('samp')||'').split(',').filter(i=>by[i])),k=ls('k')==='a'?'a':'v',aberto=null,empilhou=false,grade=null;
 const H=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return h};
 const curto=id=>H(id).toString(36);
-const salva=()=>ls('feito',[...feito].join(','));
+const salva=()=>{ls('feito',[...feito].join(','));ls('samp',[...samp].join(','))};
+const PAD='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 7v10M21 10v4"/></svg>';
+function sampleia(o){const on=!samp.has(o.id);on?samp.add(o.id):samp.delete(o.id);salva();pinta();toast(on?'Guardado em Pra samplear':'Saiu de Pra samplear');return on}
 const CORES=[['#d9402b','#fff6dc'],['#f0b429','#1d1a14'],['#1f5fa8','#fff'],['#ece2c6','#1d1a14'],['#1c1b22','#ffcf4a'],['#e2752c','#1d1a14'],['#7fb7a4','#13261f'],['#5b2a62','#ffe3b0']];
 const cor=o=>{const c=CORES[H(o.id)%8];return`--c:${c[0]};--t:${c[1]}`};
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -91,7 +97,8 @@ const onde=o=>o.s==='agora'?o.l[0][0].replace(/ \(.*|Alugar no |HBO Max no /,m=>
 function capa(o){
  if(o.k==='v')return`<span class="fita" style="${cor(o)}"><span class="img">${o.yt?`<img alt="" loading="lazy" src="https://i.ytimg.com/vi/${o.yt}/${o.q?'hq'+o.q:'mqdefault'}.jpg" onerror="this.remove()">`:''}</span><b style="font-size:${tam(o.t)}cqw">${E(o.t)}</b><i>${E(o.g)}${o.y?', '+o.y:''}</i>${onde(o)?`<span class="etq">${E(onde(o))}</span>`:''}</span>`;
  return o.c?`<span class="disco"><img alt="" loading="lazy" src="${o.c}" onerror="this.parentNode.className='disco nt';this.parentNode.style='${cor(o)}';this.parentNode.textContent=this.closest('button').dataset.t"></span>`:`<span class="disco nt" style="${cor(o)}">${E(o.t)}</span>`}
-const item=o=>`<button class="item" data-id="${o.id}" data-t="${E(o.t)}" aria-label="${E(o.t+(o.a&&o.k==='a'?', '+o.a:''))}">${capa(o)}${o.k==='a'?`<span class="nm">${E(o.t)}</span><span class="ar">${E(o.a===o.t?o.d:o.a||o.d)}</span>`:''}</button>`;
+const item=o=>o.k==='a'?`<div class="cx">${bot(o)}<button class="smp" data-s="${o.id}" aria-pressed="${samp.has(o.id)}" aria-label="Pra samplear: ${E(o.t)}"><span>${PAD}</span></button></div>`:bot(o);
+const bot=o=>`<button class="item" data-id="${o.id}" data-t="${E(o.t)}" aria-label="${E(o.t+(o.a&&o.k==='a'?', '+o.a:''))}">${capa(o)}${o.k==='a'?`<span class="nm">${E(o.t)}</span><span class="ar">${E(o.a===o.t?o.d:o.a||o.d)}</span>`:''}</button>`;
 const PR={v:[['Dá pra ver agora',o=>o.s==='agora'],['Você também pode gostar',o=>o.s==='dica'],['Chega em breve',o=>o.s==='breve'],['Sem streaming no Brasil',o=>o.s==='fora']],
 a:[['Discos',o=>o.g==='Discos'],['Músicas',o=>o.g==='Músicas'],['Artistas',o=>o.g==='Artistas'],['Breaks e samples',o=>o.g==='Breaks']]};
 function pinta(){
@@ -99,10 +106,10 @@ function pinta(){
  document.querySelectorAll('nav [data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
  $('#busca').placeholder=k==='a'?'Buscar disco, artista ou estilo':'Buscar filme, anime ou série';
  const q=norm($('#busca').value.trim()),T=D.filter(o=>o.k===k),falta=T.filter(o=>!feito.has(o.id)&&o.s!=='dica').length;
- $('#info').textContent=`${falta} ${k==='a'?'pra ouvir':'pra ver'}. As marcações de “${k==='a'?'já ouvi':'já vi'}” ficam guardadas neste aparelho.`;
+ $('#info').textContent=`${falta} ${k==='a'?'pra ouvir':'pra ver'}. As marcações de “${k==='a'?'já ouvi':'já vi'}”${k==='a'?' e “pra samplear”':''} ficam guardadas neste aparelho.`;
  if(q){const r=T.filter(o=>norm([o.t,o.a,o.d,o.g,o.y,...o.l.map(l=>l[0])].join(' ')).includes(q));
   $('#m').innerHTML=r.length?`<section class="pad"><div class="grade">${r.map(item).join('')}</div></section>`:`<p id="vazio" class="pad">Nada com esse nome aqui.</p>`;return}
- const S=PR[k].map(([n,f])=>[n,T.filter(o=>f(o)&&!feito.has(o.id))]);S.push([k==='a'?'Já ouvi':'Já vi',T.filter(o=>feito.has(o.id))]);
+ const S=PR[k].map(([n,f])=>[n,T.filter(o=>f(o)&&!feito.has(o.id))]);if(k==='a')S.unshift(['Pra samplear',[...samp].map(i=>by[i]).reverse()]);S.push([k==='a'?'Já ouvi':'Já vi',T.filter(o=>feito.has(o.id))]);
  const pos={};document.querySelectorAll('.fila').forEach(f=>pos[f.dataset.n]=f.scrollLeft);
  $('#m').innerHTML=S.filter(s=>s[1].length).map(([n,L])=>{const g=grade===n;return`<section><div class="cab pad"><h2>${n}<small>${L.length}</small></h2>${L.length>4?`${g?'':`<button class="seta" data-d="-1" aria-label="Voltar">←</button><button class="seta" data-d="1" aria-label="Avançar">→</button>`}<button data-g="${n}">${g?'Ver em fila':'Ver tudo'}</button>`:''}</div>${g?`<div class="grade pad">${L.map(item).join('')}</div>`:`<div class="fila pad" data-n="${n}">${L.map(item).join('')}</div><div class="tabua"></div>`}</section>`}).join('');
  document.querySelectorAll('.fila').forEach(f=>f.scrollLeft=pos[f.dataset.n]||0)}
@@ -112,27 +119,28 @@ function ficha(o){
  const sp=o.sp,al=sp&&!sp.startsWith('track'),v=o.yt&&!o.ne&&!sp,fe=feito.has(o.id);
  const p=sp?`<div class="play"><div class="s"><iframe title="Player do Spotify" height="${al?352:152}" src="https://open.spotify.com/embed/${sp}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div></div>`:v?`<div class="play"><iframe class="v" title="${o.k==='v'?'Trailer':'Vídeo'}" src="https://www.youtube.com/embed/${o.yt}?playsinline=1&rel=0" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:'';
  const L=o.l.map(([n,u],i)=>`<a target="_blank" rel="noopener" href="${E(u)}" class="${i||n==='Trailer'?'':'p'}">${E(n==='Trailer'?'Trailer no YouTube':n==='Ver onde passa'?n:/^(Spotify|YouTube|Netflix|MUBI|Prime|Apple|Runtime|Instagram|HBO)/.test(n)?'Abrir no '+n:n)}</a>`).join('');
- $('#f').innerHTML=`<div class="fx"><button id="fecha" aria-label="Fechar">×</button></div>${p}<div class="cor ${p?'':'sem'}"><h2 id="ft">${E(o.t)}</h2><p class="m">${E([o.k==='a'?o.a!==o.t&&o.a:o.g,o.y].filter(Boolean).join(', '))}</p>${o.d?`<p>${E(o.d)}</p>`:''}${o.w?`<p><strong>${E(o.w)}</strong></p>`:''}${o.pq?`<p>Tá aqui porque você salvou ${E(o.pq)}.</p>`:''}<div class="bts">${L}<a class="z" target="_blank" rel="noopener" href="${E(zap(o))}">Mandar no WhatsApp</a><button id="marca" aria-pressed="${fe}">${o.k==='a'?(fe?'Já ouvi ✓':'Já ouvi'):(fe?'Já vi ✓':'Já vi')}</button></div></div>`;
+ document.body.append($('#toast'));$('#f').innerHTML=`<div class="fx"><button id="fecha" aria-label="Fechar">×</button></div>${p}<div class="cor ${p?'':'sem'}"><h2 id="ft">${E(o.t)}</h2><p class="m">${E([o.k==='a'?o.a!==o.t&&o.a:o.g,o.y].filter(Boolean).join(', '))}</p>${o.d?`<p>${E(o.d)}</p>`:''}${o.w?`<p><strong>${E(o.w)}</strong></p>`:''}${o.pq?`<p>Tá aqui porque você salvou ${E(o.pq)}.</p>`:''}<div class="bts">${L}<a class="z" target="_blank" rel="noopener" href="${E(zap(o))}">Mandar no WhatsApp</a>${o.k==='a'?`<button id="samp" aria-pressed="${samp.has(o.id)}">${PAD}<span>${samp.has(o.id)?'Pra samplear ✓':'Pra samplear'}</span></button>`:''}<button id="marca" aria-pressed="${fe}">${o.k==='a'?(fe?'Já ouvi ✓':'Já ouvi'):(fe?'Já vi ✓':'Já vi')}</button></div></div>`;
  aberto=o;$('#f').scrollTop=0;if(!$('#f').open)$('#f').showModal()}
 function abre(id){if(!by[id])return;if(aberto)history.replaceState(1,'','#'+id);else{history.pushState(1,'','#'+id);empilhou=true}ficha(by[id])}
-function some(){aberto=null;$('#f').innerHTML='';if($('#f').open)$('#f').close()}
+function some(){aberto=null;document.body.append($('#toast'));$('#f').innerHTML='';if($('#f').open)$('#f').close()}
 function fecha(){if(!aberto)return;if(empilhou){empilhou=false;history.back()}else{history.replaceState(null,'',location.pathname);some()}}
-function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(e.t);e.t=setTimeout(()=>e.hidden=true,3500)}
+function toast(t){const e=$('#toast');($('#f').open?$('#f'):document.body).append(e);e.textContent=t;e.hidden=false;clearTimeout(e.t);e.t=setTimeout(()=>e.hidden=true,3500)}
 function rota(){const h=decodeURIComponent(location.hash.slice(1));
- if(h.startsWith('m=')){const s=new Set(h.slice(2).split('.'));let n=0;D.forEach(o=>{if(s.has(curto(o.id))){feito.add(o.id);n++}});salva();history.replaceState(null,'',location.pathname);pinta();toast(n+' marcações trazidas pra cá');return}
+ if(h.startsWith('m=')){const [fa,sa]=h.slice(2).split('~'),s=new Set(fa.split('.')),z=new Set((sa||'').split('.'));let n=0;D.forEach(o=>{if(s.has(curto(o.id))){feito.add(o.id);n++}if(z.has(curto(o.id))){samp.add(o.id);n++}});salva();history.replaceState(null,'',location.pathname);pinta();toast(n+' marcações trazidas pra cá');return}
  if(by[h]){if(by[h].k!==k){k=by[h].k;pinta()}ficha(by[h])}else{empilhou=false;some()}}
 addEventListener('popstate',rota);
 $('#f').addEventListener('cancel',e=>{e.preventDefault();fecha()});
 $('#f').addEventListener('click',e=>{if(e.target===$('#f')||e.target.id==='fecha')return fecha();
+ const sb=e.target.closest('#samp');if(sb){const on=sampleia(aberto);sb.setAttribute('aria-pressed',on);sb.lastChild.textContent='Pra samplear'+(on?' ✓':'');return}
  if(e.target.id==='marca'){const o=aberto,b=e.target,on=!feito.has(o.id);on?feito.add(o.id):feito.delete(o.id);salva();pinta();b.setAttribute('aria-pressed',on);b.textContent=(o.k==='a'?'Já ouvi':'Já vi')+(on?' ✓':'')}});
-$('#m').addEventListener('click',e=>{const i=e.target.closest('.item');if(i)return abre(i.dataset.id);
+$('#m').addEventListener('click',e=>{const b=e.target.closest('.smp');if(b){const sec=b.closest('section'),t=sec.querySelector('h2')?.firstChild.data,y=sec.getBoundingClientRect().top;sampleia(by[b.dataset.s]);const n=t&&[...document.querySelectorAll('h2')].find(h=>h.firstChild.data===t);if(n)scrollBy({top:n.closest('section').getBoundingClientRect().top-y,behavior:'instant'});return}const i=e.target.closest('.item');if(i)return abre(i.dataset.id);
  const s=e.target.closest('.seta');if(s){const f=s.closest('section').querySelector('.fila');return f.scrollBy({left:s.dataset.d*f.clientWidth*.8,behavior:'smooth'})}
  const g=e.target.closest('[data-g]');if(g){grade=grade===g.dataset.g?null:g.dataset.g;pinta()}});
 document.querySelectorAll('nav [data-k]').forEach(b=>b.onclick=()=>{k=b.dataset.k;ls('k',k);grade=null;$('#busca').value='';pinta();scrollTo(0,0)});
 $('#busca').oninput=pinta;
 $('#sorte').onclick=()=>{const P=D.filter(o=>o.k===k&&!feito.has(o.id)&&(k==='a'||o.s==='agora'));if(!P.length)return toast('Você já zerou tudo daqui');abre(P[Math.random()*P.length|0].id)};
 $('#lista').onclick=()=>open('https://wa.me/?text='+encodeURIComponent('Minha locadora, com filmes pra ver e discos pra ouvir: https://bigjesi.com.br/fila/'),'_blank','noopener');
-$('#levar').onclick=async()=>{if(!feito.size)return toast('Você ainda não marcou nada');const u='https://bigjesi.com.br/fila/#m='+[...feito].map(curto).join('.');
+$('#levar').onclick=async()=>{if(!feito.size&&!samp.size)return toast('Você ainda não marcou nada');const u='https://bigjesi.com.br/fila/#m='+[...feito].map(curto).join('.')+(samp.size?'~'+[...samp].map(curto).join('.'):'');
  try{if(navigator.share)return await navigator.share({url:u});await navigator.clipboard.writeText(u);toast('Link copiado. Abre ele no outro aparelho.')}catch(e){if(e.name!=='AbortError')prompt('Copia esse link e abre no outro aparelho:',u)}};
 const ini=new URLSearchParams(location.search).get('ir');if(ini==='a'||ini==='v')k=ini;
 if(new Set(D.map(o=>curto(o.id))).size!==D.length)console.error('hash repetido');
