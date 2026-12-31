@@ -174,7 +174,7 @@ const BT=[["uhuuuu","Uhuuuu","31PM6pHelcYuznAyWSss6X"],["ta-ta-ta","Tá Tá Tá"
 let n=0,quer=ls('som')!=='0',erros=0,ligou=false;
 const VOL='<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/>',ON=VOL+'<path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>',OFF=VOL+'<path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
 const mostra=()=>{const b=F[n%F.length];$('#nomef').textContent=quer?b[1]:'Som desligado';$('#faixa').href='https://open.spotify.com/track/'+b[2];$('#faixa').setAttribute('aria-label',b[1]+', de Big Jesi. Abrir no Spotify');$('#mudo').innerHTML=quer?ON:OFF;$('#mudo').setAttribute('aria-label',quer?'Desligar o som':'Ligar o som')};
-const poe=()=>{A.src='/fila/beats/'+F[n%F.length][0]+'.mp3';mostra();if('mediaSession'in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:F[n%F.length][1],artist:'Big Jesi',artwork:[{src:'/fila/app-512.png',sizes:'512x512',type:'image/png'}]})};
+const poe=()=>{A.src='/fila/beats/'+F[n%F.length][0]+'.mp3?v=2';mostra();if('mediaSession'in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:F[n%F.length][1],artist:'Big Jesi',artwork:[{src:'/fila/app-512.png',sizes:'512x512',type:'image/png'}]})};
 const ocupado=()=>document.hidden||!!$('#f').querySelector('iframe');
 const vai=()=>{if(!quer||ocupado())return A.pause();const p=A.play();if(p)p.then(()=>{ligou=true;erros=0;solta()},()=>{})};
 const prox=()=>{n++;poe();vai()};
